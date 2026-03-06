@@ -1,0 +1,12 @@
+.card {
+            border-radius: 12px;
+        }
+
+        .btn {
+            min-width: 90px;
+        }
+
+        .table thead {
+            background-color: #212529;
+            color: white;
+        }

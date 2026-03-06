@@ -1,0 +1,85 @@
+
+
+<div class="container mt-1">
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Department Management</h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Form Row -->
+            <div class="row align-items-end g-3 mb-4">
+
+                <!-- Department Name -->
+                <div class="col-md-3">
+                    <label class="form-label">Department Name</label>
+                    <input type="text" [(ngModel)]="newDeptObj.departmentName" class="form-control" placeholder="Enter department name">
+                </div>
+
+                <!-- Is Active -->
+                <div class="col-md-2">
+                    <div class="form-check mt-4">
+                        <input [(ngModel)]="newDeptObj.isActive" class="form-check-input" type="checkbox" id="isActive">
+                        <label class="form-check-label" for="isActive">
+                            Is Active
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3 mt-4">
+                    @if(newDeptObj.departmentId == 0){
+                    <button (click)="onSaveDept()" class="btn btn-primary me-2">
+                        Save
+                    </button>
+                    } @else{
+
+                        <button (click)="onUpdateDept()" class="btn btn-warning">
+                        Update
+                    </button>
+                    }
+                    <button class="btn btn-secondary" (click)="onReset()">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Department Name</th>
+                            <th>Is Active</th>
+                            <th width="300">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(item of deptList(); track $index)
+                        {
+                        <tr>
+                            <td>{{$index + 1}}</td>
+                            <td >{{item.departmentName}}</td>
+                            <td>
+                                <span class="badge bg-success">{{item.isActive}}</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-warning me-1" (click)="onEditDept(item)">Edit</button>
+                                <button class="btn btn-sm btn-danger" (click)="onDeleteDept(item.departmentId)">Delete</button>
+                            </td> 
+                        </tr>
+                    }
+                        
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

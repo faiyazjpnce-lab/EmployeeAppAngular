@@ -1,0 +1,48 @@
+  <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Employee List</h5>
+           
+ </div>
+
+<div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>City</th>
+                            <th>Role</th>
+                           
+                            <th width="150">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(item of employeeList(); track $index)
+                        {
+                        <tr>
+                            <td>{{$index + 1}}</td>
+                            <td>{{item.name}}</td>
+                            <td>{{item.contactNo}}</td>
+                            <td>{{item.email}}</td>
+                            
+                            <td>{{item.departmentName}}</td>
+                            <td>{{item.designationName}}</td>
+                            <td>{{item.city}}</td>
+                            <td>
+                                <span class="badge bg-primary badge-role">{{item.role}}</span>
+                            </td>
+                            
+                            <td>
+                                <button [routerLink]= "'/new-employee/'+item.employeeId" class="btn btn-sm btn-warning me-1">Edit</button>
+                                <button class="btn btn-sm btn-danger" (click)="onDeleteEmployee(item.employeeId)" >Delete</button>
+                            </td>
+                        </tr>
+                    }
+                        
+                    </tbody>
+                </table>
+            </div>
+

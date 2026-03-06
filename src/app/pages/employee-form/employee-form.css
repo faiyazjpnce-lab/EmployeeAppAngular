@@ -1,0 +1,14 @@
+.parent{
+            background-color: #f4f6f9;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        .section-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #0b78e6;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+        }

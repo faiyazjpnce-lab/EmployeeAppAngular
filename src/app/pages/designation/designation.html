@@ -1,0 +1,82 @@
+
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Designation Management</h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Form Section -->
+            <div class="row g-3 align-items-end mb-4">
+
+                <!-- Department Dropdown -->
+                <div class="col-md-3">
+                    <label class="form-label">Department</label>
+                    <select class="form-select" [(ngModel)]="newDesignatonObj.departmentId">
+                        <option selected disabled>Select Department</option>
+                       
+                        @for (item of deptList(); track $index){
+                        <option [value] = "item.departmentId">{{item.departmentName}}</option>
+                        }
+                        
+                    </select>
+                </div>
+
+                <!-- Designation Name -->
+                <div class="col-md-3">
+                    <label class="form-label">Designation Name</label>
+                    <input type="text" [(ngModel)]="newDesignatonObj.designationName" class="form-control" placeholder="Enter designation name">
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-3 mt-4">
+                    @if(isEditMode){
+                    <button (click)="onSaveDesignation()" class="btn btn-primary me-2">Save</button>
+                    }@else{
+                        <button (click)="onUpdateDesignation()" class="btn btn-warning">
+                        Update
+                    </button>
+                    }
+                    
+                    <button (click)="onReset()" class="btn btn-secondary">Reset</button>
+                </div>
+
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Department</th>
+                            <th>Designation Name</th>
+                            <th width="150">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(item of designationList(); track $index){
+
+                            <tr>
+                            <td>{{$index + 1 }}</td>
+                            <td>{{item.departmentName}}</td>
+                            <td>{{item.designationName}}</td>
+                            <td>
+                                <button (click)="onEditDesignation(item)" class="btn btn-sm btn-warning me-1">Edit</button>
+                                <button (click)="onDeleteDesignation(item.designationId)" class="btn btn-sm btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        }
+                 
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

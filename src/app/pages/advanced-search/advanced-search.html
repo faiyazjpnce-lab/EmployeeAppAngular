@@ -1,0 +1,164 @@
+
+
+<div class="container mt-5 mb-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Employee Management (Advanced)</h4>
+        <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Employee
+        </button>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+
+            <div class="filter-title">Search & Filters</div>
+
+            <div class="row g-3">
+
+                <!-- Search -->
+                <div class="col-md-3">
+                    <label class="form-label">Search Name</label>
+                    <input type="text" [(ngModel)]="searchEmplData.name" class="form-control" placeholder="Enter employee name">
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-2">
+                    <label class="form-label">Department</label>
+                    <select class="form-select" [(ngModel)]="searchEmplData.departmentId">
+                        <option [value]="">All</option>
+                        @for (item of deptList(); track $index){
+                        <option [value] = "item.departmentId">{{item.departmentName}}</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Designation -->
+                <div class="col-md-2">
+                    <label class="form-label">Designation</label>
+                    <select class="form-select" [(ngModel)]="searchEmplData.designationId">
+                        <option [value]="">All</option>
+                         @for (item of designationList(); track $index){
+                        <option [value] = "item.designationId">{{item.designationName}}</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Role -->
+                <div class="col-md-2">
+                    <label class="form-label">Role</label>
+                    <select class="form-select" [(ngModel)]="searchEmplData.role">
+                        <option  [value]="" >All</option>
+                        <option>HR</option>
+                        <option>Employee</option>
+                       
+                    </select>
+                </div>
+
+                <!-- Sorting -->
+                <div class="col-md-2">
+                    <label class="form-label">Sort By</label>
+                    <select class="form-select">
+                        <option>Name (A-Z)</option>
+                        <option>Name (Z-A)</option>
+                        <option>Newest First</option>
+                        <option>Oldest First</option>
+                    </select>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-1 d-flex align-items-end">
+                    <button (click)="onSearch()" class="btn btn-success w-150">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Table Section -->
+    <div class="card shadow">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead>
+                         <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>City</th>
+                            <th>Role</th>
+                           
+                            <th width="150">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                         @for(item of employeeList(); track $index)
+                        {
+                        <tr>
+                            <td>{{$index + 1}}</td>
+                            <td>{{item.name}}</td>
+                            <td>{{item.contactNo}}</td>
+                            <td>{{item.email}}</td>
+                            
+                            <td>{{item.departmentName}}</td>
+                            <td>{{item.designationName}}</td>
+                            <td>{{item.city}}</td>
+                            <td>
+                                <span class="badge bg-primary badge-role">{{item.role}}</span>
+                            </td>
+                            
+                            <td>
+                                <button [routerLink]= "'/new-employee/'+item.employeeId" class="btn btn-sm btn-warning me-1">Edit</button>
+                                <button class="btn btn-sm btn-danger" (click)="onDeleteEmployee(item.employeeId)" >Delete</button>
+                            </td>
+                        </tr>
+                    }
+                        
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div>
+                    Showing 1 to 10 of 50 entries
+                </div>
+
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link">Previous</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

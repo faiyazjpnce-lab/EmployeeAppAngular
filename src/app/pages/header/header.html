@@ -1,0 +1,83 @@
+<div class="d-flex">
+
+  <!-- Sidebar -->
+  <div 
+    class="bg-dark text-white p-3 vh-100 position-fixed"
+    [ngClass]="isCollapsed ? 'sidebar-collapsed' : 'sidebar-expanded'">
+
+    <!-- Toggle Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h5 class="m-0" *ngIf="!isCollapsed">Admin Panel</h5>
+      <button class="btn btn-sm btn-outline-light" (click)="toggleSidebar()">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+  <!--   @if(loggedEmpData.role == "HR")-->
+   <!--  {-->
+    <ul class="nav nav-pills flex-column mb-auto">
+    
+      <li [hidden]="hideField" class="nav-item">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-home"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Dashboard</span>
+        </a>
+      </li>
+   
+      <li >
+        <a [hidden]="showField" routerLink="/new-employee/0" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-users"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">New Employee</span>
+        </a>
+      </li>
+    
+      <li [hidden]="hideField">
+        <a  routerLink="/employees" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-users"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Employees</span>
+        </a>
+      </li>
+    
+      <li [hidden]="hideField">
+        <a routerLink="/department" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-building"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Departments</span>
+        </a>
+      </li>
+    
+      <li [hidden]="hideField">
+        <a routerLink="/designation" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-id-badge"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Designations</span>
+        </a>
+      </li>
+
+      <li [hidden]="hideField">
+        <a routerLink="/advancedsearch" routerLinkActive="active" class="nav-link text-white">
+          <i class="fa fa-id-badge"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Advanced Search</span>
+        </a>
+      </li>
+    
+      <li  class="mt-4">
+        <a (click)="onLogOut()" class="nav-link text-danger">
+          <i class="fa fa-sign-out-alt"></i>
+          <span *ngIf="!isCollapsed" class="ms-2">Logout</span>
+        </a>
+      </li>
+    
+    </ul>
+   <!--  }-->
+  </div>
+
+  <!-- Main Content -->
+  <div 
+    class="flex-grow-1 p-4"
+    [ngStyle]="{'margin-left': isCollapsed ? '80px' : '250px'}">
+
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>
